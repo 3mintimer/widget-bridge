@@ -1,0 +1,75 @@
+{
+  "layout": "layout.json",
+  "config": {
+    "binding": {
+      "type": "string",
+      "source": { "localStorage": "widget-bridge-binding" },
+      "required": true
+    }
+  },
+  "interval": { "seconds": 3600 },
+  "data": {
+    "interval": 3600,
+    "request": {
+      "method": "GET",
+      "query": { "binding": { "from": "config.binding" } }
+    },
+    "responseMap": {
+      "title": "$.title",
+      "first": "$.first",
+      "second": "$.second",
+      "third": "$.third",
+      "fourth": "$.fourth",
+      "thumb1": "$.thumb1",
+      "thumb2": "$.thumb2",
+      "thumb3": "$.thumb3",
+      "thumb4": "$.thumb4",
+      "detailTitle": "$.detailTitle",
+      "detail1": "$.detail1",
+      "detail2": "$.detail2",
+      "detail3": "$.detail3",
+      "detail4": "$.detail4",
+      "detail5": "$.detail5",
+      "detail6": "$.detail6",
+      "detail7": "$.detail7",
+      "detailThumb1": "$.detailThumb1",
+      "detailThumb2": "$.detailThumb2",
+      "detailThumb3": "$.detailThumb3",
+      "detailThumb4": "$.detailThumb4"
+    }
+  },
+  "notify": { "interval": 900 },
+  "defaultData": {
+    "config": { "binding": "wbb_0000000000000000000000000000000000000000" },
+    "response": {
+      "title": "Morning commute",
+      "first": "08:12 train to Central",
+      "second": "4-minute delay",
+      "third": "Departs from platform 2",
+      "fourth": "09:00 team meeting"
+    }
+  },
+  "bindings": {
+    "title": { "from": "data.title" },
+    "first": { "from": "data.first" },
+    "second": { "from": "data.second" },
+    "third": { "from": "data.third" },
+    "fourth": { "from": "data.fourth" },
+    "thumb1": { "from": "data.thumb1" },
+    "thumb2": { "from": "data.thumb2" },
+    "thumb3": { "from": "data.thumb3" },
+    "thumb4": { "from": "data.thumb4" },
+    "detailTitle": { "from": "data.detailTitle" },
+    "detail1": { "from": "data.detail1" },
+    "detail2": { "from": "data.detail2" },
+    "detail3": { "from": "data.detail3" },
+    "detail4": { "from": "data.detail4" },
+    "detail5": { "from": "data.detail5" },
+    "detail6": { "from": "data.detail6" },
+    "detail7": { "from": "data.detail7" },
+    "detailThumb1": { "from": "data.detailThumb1" },
+    "detailThumb2": { "from": "data.detailThumb2" },
+    "detailThumb3": { "from": "data.detailThumb3" },
+    "detailThumb4": { "from": "data.detailThumb4" }
+  }
+}

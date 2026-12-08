@@ -1,0 +1,8 @@
+node_modules/
+dist/
+artifacts/
+.wrangler/
+.dev.vars*
+.env*
+__pycache__/
+wrangler.production.jsonc

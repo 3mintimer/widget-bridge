@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Widget Bridge</title>
+  <link rel="stylesheet" href="./settings.css">
+</head>
+<body class="even-ui">
+  <main>
+    <h1>Widget Bridge</h1>
+    <section id="widget-refresh" aria-labelledby="widget-refresh-label" hidden>
+      <h2 id="widget-refresh-label" data-text="widgetRefresh"></h2>
+      <p id="widget-never-fetched" data-text="widgetNeverFetched"></p>
+      <div class="row" id="widget-refresh-times" hidden>
+        <p id="widget-last-refresh"></p>
+        <p id="widget-next-refresh"></p>
+      </div>
+    </section>
+    <section id="connection-section" aria-labelledby="connection-label" hidden>
+      <div class="row">
+        <h2 id="connection-label" data-text="connection">グラスとの紐付け</h2>
+        <output id="connection-state" aria-live="polite"></output>
+      </div>
+      <p id="connection-help"></p>
+      <button id="connect" type="button" hidden></button>
+      <details id="details" hidden>
+        <summary data-text="details">バインディングコード</summary>
+        <code id="binding"></code>
+      </details>
+    </section>
+    <section id="sample-section" aria-labelledby="sample-label" hidden>
+      <h2 id="sample-label" data-text="sampleLabel">表示のお試し</h2>
+      <div class="row preference">
+        <label for="sample-format" data-text="sampleFormat">サンプル形式</label>
+        <select id="sample-format">
+          <option value="thumbnails" data-text="thumbnailSample" selected></option>
+          <option value="text" data-text="textSample"></option>
+          <option value="notification" data-text="notificationPreview"></option>
+        </select>
+      </div>
+      <div class="widget-previews" id="widget-sample">
+        <div class="preview">
+          <h3 data-text="cardPreview"></h3>
+          <strong id="preview-widget-title"></strong>
+          <ul id="preview-items"></ul>
+        </div>
+        <div class="preview">
+          <h3 data-text="expandedPreview"></h3>
+          <strong id="preview-expanded-title"></strong>
+          <ul id="preview-detail-items"></ul>
+        </div>
+      </div>
+      <div class="preview" id="notification-sample" hidden>
+        <h3 data-text="notificationPreview"></h3>
+        <strong id="preview-notification-title"></strong>
+        <p id="preview-description"></p>
+      </div>
+      <p id="sample-help"></p>
+      <button id="sample" type="button" data-text="sample">サンプルを送信</button>
+      <p id="sample-feedback" role="status" hidden></p>
+    </section>
+    <section id="notification-status-section" aria-labelledby="notification-status-label" hidden>
+      <h2 id="notification-status-label" data-text="status"></h2>
+      <p id="notification-status" role="status"></p>
+      <p id="notification-fetched" hidden></p>
+      <button class="secondary" id="refresh-status" type="button" data-text="refresh"></button>
+    </section>
+    <section id="credentials" aria-labelledby="credentials-label" hidden>
+      <h2 id="credentials-label" data-text="credentials">エージェントとの接続</h2>
+      <p data-text="guideFlow"></p>
+      <p><a id="guide-link" href="./agent-guide.html" data-text="guide"></a></p>
+      <label for="token" data-text="token">書き込みトークン</label>
+      <div class="field">
+        <input id="token" type="password" readonly spellcheck="false" autocapitalize="off" autocomplete="off">
+        <button class="secondary" id="reveal" type="button" aria-controls="token" aria-pressed="false" data-text="show">表示</button>
+      </div>
+      <textarea id="handoff" aria-label="エージェントへの書き込み情報" readonly hidden></textarea>
+      <button id="copy" type="button" data-text="copy">書き込み情報をコピー</button>
+      <details>
+        <summary data-text="manage">トークンの管理</summary>
+        <p data-text="rotateHelp">再発行すると、現在のトークンは使えなくなります。</p>
+        <button class="secondary" id="rotate" type="button" data-text="rotate">トークンを再発行</button>
+      </details>
+    </section>
+    <section aria-labelledby="language-label">
+      <div class="row preference">
+        <label id="language-label" for="language" data-text="language">表示言語</label>
+        <select id="language"></select>
+      </div>
+      <details id="advanced" hidden>
+        <summary data-text="advanced">詳細設定</summary>
+        <p data-text="rebindHelp">紐付けを初期化します。今の書き込みトークンを無効にするには、トークンを再発行してください。</p>
+        <button class="secondary" id="rebind" type="button" data-text="rebind">紐付けをリセット</button>
+      </details>
+    </section>
+    <p data-text="timing"></p>
+    <p id="feedback" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="./settings.js"></script>
+</body>
+</html>

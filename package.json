@@ -1,0 +1,23 @@
+{
+  "name": "widget-bridge",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack": "node scripts/pack.mjs",
+    "dev": "wrangler dev --local",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "0.0.16"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "0.3.1",
+    "vite": "7.3.8",
+    "wrangler": "4.159.0"
+  }
+}

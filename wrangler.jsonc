@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "widget-bridge",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "triggers": { "crons": ["13 * * * *"] },
+  "ratelimits": [
+    { "name": "SETUP_LIMIT", "namespace_id": "70201", "simple": { "limit": 12, "period": 60 } },
+    { "name": "WRITE_LIMIT", "namespace_id": "70202", "simple": { "limit": 1, "period": 60 } }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "widget-bridge",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "worker/migrations"
+    }
+  ]
+}
