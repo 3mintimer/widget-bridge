@@ -9,6 +9,7 @@ import widgetManifest from './widget/manifest.json' with { type: 'json' };
 const bindingKey = 'widget-bridge-binding';
 const ownerKey = 'widget-bridge-owner';
 const languageKey = 'widget-bridge-language';
+const fullGuideUrl = 'https://github.com/3mintimer/widget-bridge/blob/main/docs/agent-guide.md';
 
 const get = id => document.getElementById(id);
 const connect = get('connect');
@@ -333,7 +334,8 @@ reveal.addEventListener('click', () => {
   reveal.setAttribute('aria-pressed', String(visible));
 });
 copy.addEventListener('click', async () => {
-  const details = agentPrompt(BRIDGE_ORIGIN, token.value, [t.guideProtocol, t.timing].join('\n\n'));
+  const instructions = [t.guideProtocol, t.timing, `${t.guideFull}: ${fullGuideUrl}`].join('\n\n');
+  const details = agentPrompt(BRIDGE_ORIGIN, token.value, instructions);
   try {
     await navigator.clipboard.writeText(details);
     message('copied');

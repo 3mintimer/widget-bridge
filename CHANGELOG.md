@@ -2,6 +2,10 @@
 
 Write project changelog entries and notes for new Even Hub builds in English.
 
+## 0.2.2
+
+- Add the 15-minute fetch interval and full guide link to the copied agent instructions.
+
 ## 0.2.1
 
 - Fetch widget content about every 15 minutes and use the same interval for the next-refresh estimate. Notifications continue to be checked about every 15 minutes.
