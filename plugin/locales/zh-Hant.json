@@ -48,7 +48,7 @@
   "cardPreview": "卡片摘要",
   "expandedPreview": "展開檢視詳情",
   "notifyHelp": "傳送一則範例通知。儀表板小工具維持原樣。",
-  "timing": "開啟應用程式時可能更新小工具，其餘時間通常每小時擷取一次。通知約每十五分鐘檢查一次。成功擷取小工具資料後，會清除待傳送的通知。",
+  "timing": "開啟應用程式時可能會更新小工具，其餘時間約每15分鐘擷取一次小工具資料。通知也約每15分鐘檢查一次。成功擷取小工具資料後，會清除待傳送的通知。",
   "guide": "代理程式連接指南",
   "guideFlow": "1. 安裝 Widget Bridge。2. 在設定中配對眼鏡。3. 複製下方指示並貼給自己的代理程式。",
   "guideProtocol": "傳送 widget、notification 或兩者。分開顯示時同時指定 card 和 expanded。文字項目使用字串。縮圖使用 layout: thumbnails，項目含 text 和選填 image。圖片使用 base64 PNG data URI，最多 100 × 100 像素，base64 部分不超過 6,144 字元。卡片 4 行，展開 7 行，各檢視的前 4 行可配圖。每個權杖每 60 秒最多傳送一次。新通知 ID 會取代待傳送通知，即使文字相同。重試時使用相同 ID 和內容。 通知須含 id 和 description，title 為選填。各檢視也可設定自己的 title。",

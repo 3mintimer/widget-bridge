@@ -6,4 +6,4 @@ The widget shows a title and items, and notifications reach your glasses even wi
 
 Setup takes three steps: install the app, link your glasses, and give the write credentials shown in Settings to your agent.
 
-Content refreshes when you open the app, and is otherwise fetched about once an hour. Notifications are fetched about every 15 minutes.
+Opening the app can refresh the widget. Otherwise, widget content is fetched about every 15 minutes. Notifications are checked about every 15 minutes.

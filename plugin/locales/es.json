@@ -48,7 +48,7 @@
   "cardPreview": "Resumen de la tarjeta",
   "expandedPreview": "Detalles de la vista ampliada",
   "notifyHelp": "Envía una notificación de ejemplo. El widget del panel se conserva.",
-  "timing": "El widget puede actualizarse al abrir la app y, el resto del tiempo, se consulta aproximadamente cada hora. Las notificaciones se consultan aproximadamente cada quince minutos. Una consulta correcta del widget elimina la notificación pendiente.",
+  "timing": "El widget puede actualizarse al abrir la app. El resto del tiempo, su contenido se consulta aproximadamente cada 15 minutos. Las notificaciones también se consultan aproximadamente cada 15 minutos. Una consulta correcta del widget elimina la notificación pendiente.",
   "guide": "Guía de conexión del agente",
   "guideFlow": "1. Instala Widget Bridge. 2. Vincula las gafas en ajustes. 3. Copia las instrucciones y pégalas en tu agente.",
   "guideProtocol": "Envía widget, notification o ambos. Para vistas distintas usa card y expanded. Los elementos de texto son cadenas. Para miniaturas usa layout: thumbnails y elementos con text e image opcional. Usa PNG en data URI base64, hasta 100 × 100 px y 6.144 caracteres base64. La tarjeta admite 4 filas y la vista ampliada 7; las 4 primeras de cada vista admiten imágenes. Un envío por token cada 60 segundos. Un ID nuevo reemplaza la notificación pendiente incluso si el texto coincide. Reintenta con el mismo ID y contenido. La notificación requiere id y description; title es opcional. Cada vista puede definir su propio title.",

@@ -48,7 +48,7 @@
   "cardPreview": "卡片摘要",
   "expandedPreview": "展开视图详情",
   "notifyHelp": "发送一条示例通知。仪表板小组件保持原样。",
-  "timing": "打开应用时可能刷新小组件，其余时间通常每小时获取一次。通知约每十五分钟检查一次。小组件数据获取成功后会清除待发送的通知。",
+  "timing": "打开应用时可能会刷新小组件，其余时间约每15分钟获取一次小组件数据。通知也约每15分钟检查一次。小组件数据获取成功后会清除待发送的通知。",
   "guide": "代理连接指南",
   "guideFlow": "1. 安装 Widget Bridge。2. 在设置中绑定眼镜。3. 复制下面的指令并粘贴给自己的代理。",
   "guideProtocol": "发送 widget、notification 或两者。分开显示时同时指定 card 和 expanded。文本项为字符串。缩略图使用 layout: thumbnails，条目含 text 和可选 image。图像使用 base64 PNG data URI，最多 100 × 100 像素，base64 部分不超过 6,144 字符。卡片 4 行，展开 7 行，各视图的前 4 行可配图。每个令牌每 60 秒最多发送一次。新通知 ID 会替换待发送通知，即使文字相同。重试时使用相同 ID 和内容。 通知必须包含 id 和 description，title 可选。每个视图也可指定自己的 title。",

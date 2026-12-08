@@ -333,7 +333,7 @@ reveal.addEventListener('click', () => {
   reveal.setAttribute('aria-pressed', String(visible));
 });
 copy.addEventListener('click', async () => {
-  const details = agentPrompt(BRIDGE_ORIGIN, token.value, t.guideProtocol);
+  const details = agentPrompt(BRIDGE_ORIGIN, token.value, [t.guideProtocol, t.timing].join('\n\n'));
   try {
     await navigator.clipboard.writeText(details);
     message('copied');

@@ -7,9 +7,9 @@
       "required": true
     }
   },
-  "interval": { "seconds": 3600 },
+  "interval": { "seconds": 900 },
   "data": {
-    "interval": 3600,
+    "interval": 900,
     "request": {
       "method": "GET",
       "query": { "binding": { "from": "config.binding" } }
