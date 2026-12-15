@@ -2,6 +2,11 @@
 
 Write project changelog entries and notes for new Even Hub builds in English.
 
+## 0.9.1
+
+- Move thumbnail images to the left in the Card and Expanded widget layouts.
+- Show thumbnails on the left in both settings previews, including the Expanded preview, which previously showed none.
+
 ## 0.9.0
 
 - Replace the sample format menu with radio buttons.

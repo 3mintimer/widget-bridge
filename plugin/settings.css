@@ -128,11 +128,12 @@ a { color: var(--text); }
 #sample-format:disabled label { opacity: .5; cursor: default; }
 .widget-previews .has-images { padding: 0; list-style: none; }
 .widget-previews .has-images li { display: flex; gap: 8px; align-items: center; margin: 3px 0; }
+.widget-previews .has-images li:not(:has(> img)) { padding-inline-start: 36px; }
 .widget-previews .has-images img {
   width: 28px;
   height: 28px;
   flex-shrink: 0;
-  margin-inline-start: auto;
+  order: -1;
   background: #232323;
   border-radius: 4px;
 }

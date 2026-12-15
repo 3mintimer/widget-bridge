@@ -2,7 +2,7 @@ import { waitForEvenAppBridge } from '@evenrealities/even_hub_sdk';
 
 import { locales, messages, resolveLocale, validLanguage } from './i18n.js';
 import { attachGlasses } from './glasses.js';
-import { displaySample } from '../shared/sample.js';
+import { displaySample, expandedPreviewItems } from '../shared/sample.js';
 import { agentPrompt } from '../shared/publish-example.js';
 import widgetManifest from './widget/manifest.json' with { type: 'json' };
 
@@ -93,7 +93,7 @@ function renderSample() {
     get('preview-widget-title').textContent = card.title ?? title;
     get('preview-expanded-title').textContent = expanded.title ?? title;
     renderItems(get('preview-items'), card.items);
-    renderItems(get('preview-detail-items'), expanded.items);
+    renderItems(get('preview-detail-items'), expandedPreviewItems(preview.widget));
   } else {
     get('preview-notification-title').textContent = preview.notification.title;
     get('preview-description').textContent = preview.notification.description;

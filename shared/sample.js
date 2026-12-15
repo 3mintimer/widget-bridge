@@ -37,6 +37,13 @@ export function displaySample(locale, example) {
   }
 }
 
+export function expandedPreviewItems(widget) {
+  return widget.expanded.items.map((item, index) => {
+    const image = widget.card.items[index]?.image;
+    return image ? { text: typeof item === 'string' ? item : item.text, image } : item;
+  });
+}
+
 const tripDetails = {
   en: ['08:16 estimated departure', '08:38 arrival at Central', 'Exit north for the office'],
   ja: ['08:16 発車見込み', '08:38 品川着', 'オフィスへは北口から'],

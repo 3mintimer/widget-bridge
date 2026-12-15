@@ -2,21 +2,46 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { agentPrompt, examplePayload } from '../shared/publish-example.js';
+import { displaySample, expandedPreviewItems } from '../shared/sample.js';
 
 const readPluginFile = (path) => readFile(new URL(`../plugin/${path}`, import.meta.url), 'utf8');
 
-test('widget item widths match the Card and Expanded layouts', async () => {
+test('widget item positions and widths match the Card and Expanded layouts', async () => {
   const { card, expanded } = JSON.parse(await readPluginFile('widget/layout.json'));
-  const cardWidths = new Map(card.textObject.map(({ containerName, width }) => [containerName, width]));
-  const expandedWidths = new Map(expanded.textObject.map(({ containerName, width }) => [containerName, width]));
+  const cardText = new Map(card.textObject.map(({ containerName, xPosition, width }) => [containerName, [xPosition, width]]));
+  const expandedText = new Map(expanded.textObject.map(({ containerName, xPosition, width }) => [containerName, [xPosition, width]]));
+  const cardImages = new Map(card.imageObject.map(({ containerName, xPosition }) => [containerName, xPosition]));
+  const expandedImages = new Map(expanded.imageObject.map(({ containerName, xPosition }) => [containerName, xPosition]));
 
+  assert.deepEqual(cardText.get('title'), [16, 320], 'title');
+  assert.deepEqual(expandedText.get('detailTitle'), [24, 528], 'detailTitle');
   for (const name of ['first', 'second', 'third', 'fourth']) {
-    assert.equal(cardWidths.get(name), 264, name);
+    assert.deepEqual(cardText.get(name), [64, 264], name);
   }
   for (let index = 1; index <= 7; index++) {
     const name = `detail${index}`;
-    assert.equal(expandedWidths.get(name), 472, name);
+    assert.deepEqual(expandedText.get(name), [64, 472], name);
   }
+  for (let index = 1; index <= 4; index++) {
+    assert.equal(cardImages.get(`thumb${index}`), 16, `thumb${index}`);
+    assert.equal(expandedImages.get(`detailThumb${index}`), 24, `detailThumb${index}`);
+  }
+});
+
+test('the Expanded preview reuses the Card thumbnails without changing the sample items', () => {
+  const { widget } = displaySample('en', 'thumbnails');
+  const { items } = widget.expanded;
+  assert.equal(items.length, 7);
+  assert.ok(items.every(item => typeof item === 'string'));
+  assert.deepEqual(expandedPreviewItems(widget), [
+    ...widget.card.items.map(({ image }, index) => ({ text: items[index], image })),
+    ...items.slice(4),
+  ]);
+  assert.ok(items.every(item => typeof item === 'string'));
+
+  const textWidget = displaySample('en', 'text').widget;
+  assert.ok(textWidget.expanded.items.every(item => typeof item === 'string'));
+  assert.deepEqual(expandedPreviewItems(textWidget), textWidget.expanded.items);
 });
 
 test('the sample format group offers three radio options in order', async () => {
