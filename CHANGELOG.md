@@ -2,6 +2,14 @@
 
 Write project changelog entries and notes for new Even Hub builds in English.
 
+## 1.0.0
+
+- Replace the sample format menu with radio buttons so all formats are visible at once, and show the Card and Expanded previews at the same scale.
+- Rename the copy button to “Copy prompt” and copy a ready-to-paste prompt for your AI agent that links to the guide on the website.
+- Add a source code link at the bottom of settings.
+- Show thumbnails on the left in the Card and Expanded widget layouts and in both settings previews.
+- Set all seven Expanded item lines to 472 pixels wide.
+
 ## 0.9.1
 
 - Move thumbnail images to the left in the Card and Expanded widget layouts.
