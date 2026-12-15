@@ -53,3 +53,11 @@ test('agent prompt includes the publish endpoint, bearer token, and example payl
   assert.ok(prompt.includes('Authorization: Bearer test-token'));
   assert.ok(prompt.includes(JSON.stringify(examplePayload, null, 2)));
 });
+
+test('the copied prompt points to the site guide and never references GitHub', async () => {
+  const settings = await readPluginFile('settings.js');
+  assert.ok(settings.includes('https://widget-bridge.56pkggbfhh.workers.dev/guide'));
+  assert.doesNotMatch(settings, /github\.com/);
+  const example = await readFile(new URL('../shared/publish-example.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(example, /github\.com/);
+});
