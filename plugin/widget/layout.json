@@ -23,9 +23,9 @@
       { "containerID": 3, "containerName": "detail2", "xPosition": 24, "yPosition": 77, "width": 472, "height": 28, "content": "" },
       { "containerID": 4, "containerName": "detail3", "xPosition": 24, "yPosition": 111, "width": 472, "height": 28, "content": "" },
       { "containerID": 5, "containerName": "detail4", "xPosition": 24, "yPosition": 145, "width": 472, "height": 28, "content": "" },
-      { "containerID": 6, "containerName": "detail5", "xPosition": 24, "yPosition": 179, "width": 528, "height": 28, "content": "" },
-      { "containerID": 7, "containerName": "detail6", "xPosition": 24, "yPosition": 213, "width": 528, "height": 28, "content": "" },
-      { "containerID": 8, "containerName": "detail7", "xPosition": 24, "yPosition": 247, "width": 528, "height": 28, "content": "" }
+      { "containerID": 6, "containerName": "detail5", "xPosition": 24, "yPosition": 179, "width": 472, "height": 28, "content": "" },
+      { "containerID": 7, "containerName": "detail6", "xPosition": 24, "yPosition": 213, "width": 472, "height": 28, "content": "" },
+      { "containerID": 8, "containerName": "detail7", "xPosition": 24, "yPosition": 247, "width": 472, "height": 28, "content": "" }
     ],
     "imageObject": [
       { "containerID": 9, "containerName": "detailThumb1", "xPosition": 508, "yPosition": 43, "width": 28, "height": 28 },

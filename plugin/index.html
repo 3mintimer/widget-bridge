@@ -32,14 +32,12 @@
     </section>
     <section id="sample-section" aria-labelledby="sample-label" hidden>
       <h2 id="sample-label" data-text="sampleLabel">表示のお試し</h2>
-      <div class="row preference">
-        <label for="sample-format" data-text="sampleFormat">サンプル形式</label>
-        <select id="sample-format">
-          <option value="thumbnails" data-text="thumbnailSample" selected></option>
-          <option value="text" data-text="textSample"></option>
-          <option value="notification" data-text="notificationPreview"></option>
-        </select>
-      </div>
+      <fieldset id="sample-format">
+        <legend data-text="sampleFormat">サンプル形式</legend>
+        <label><input type="radio" name="sample-format" value="thumbnails" checked><span data-text="thumbnailSample"></span></label>
+        <label><input type="radio" name="sample-format" value="text"><span data-text="textSample"></span></label>
+        <label><input type="radio" name="sample-format" value="notification"><span data-text="notificationPreview"></span></label>
+      </fieldset>
       <div class="widget-previews" id="widget-sample">
         <div class="preview">
           <h3 data-text="cardPreview"></h3>
@@ -76,8 +74,8 @@
         <input id="token" type="password" readonly spellcheck="false" autocapitalize="off" autocomplete="off">
         <button class="secondary" id="reveal" type="button" aria-controls="token" aria-pressed="false" data-text="show">表示</button>
       </div>
-      <textarea id="handoff" aria-label="エージェントへの書き込み情報" readonly hidden></textarea>
-      <button id="copy" type="button" data-text="copy">書き込み情報をコピー</button>
+      <textarea id="handoff" aria-label="エージェントへのプロンプト" readonly hidden></textarea>
+      <button id="copy" type="button" data-text="copy">プロンプトをコピー</button>
       <details>
         <summary data-text="manage">トークンの管理</summary>
         <p data-text="rotateHelp">再発行すると、現在のトークンは使えなくなります。</p>
@@ -97,6 +95,7 @@
     </section>
     <p data-text="timing"></p>
     <p id="feedback" role="status" aria-live="polite"></p>
+    <p><a href="https://github.com/3mintimer/widget-bridge" target="_blank" rel="noopener" data-text="sourceCode">ソースコード</a></p>
   </main>
   <script type="module" src="./settings.js"></script>
 </body>

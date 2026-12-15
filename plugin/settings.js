@@ -25,6 +25,7 @@ const copy = get('copy');
 const sample = get('sample');
 const sampleFeedback = get('sample-feedback');
 const sampleFormat = get('sample-format');
+const selectedSampleFormat = () => sampleFormat.querySelector(':checked').value;
 const refreshStatus = get('refresh-status');
 
 const languageSelect = get('language');
@@ -82,7 +83,7 @@ function renderItems(target, items) {
 }
 
 function renderSample() {
-  const preview = displaySample(locale, sampleFormat.value);
+  const preview = displaySample(locale, selectedSampleFormat());
   get('widget-sample').hidden = !preview.widget;
   get('notification-sample').hidden = !preview.notification;
   get('sample-help').textContent = preview.widget ? t.sampleHelp : t.notifyHelp;
@@ -168,7 +169,8 @@ function render() {
   connectionHelp.textContent = !loaded ? '' : setup ? t.waitingHelp : t.intro;
   connect.textContent = !loaded ? t.retry : setup ? t.check : t.start;
   connect.hidden = paired;
-  for (const button of [connect, rebind, rotate, copy, reveal, sample, sampleFormat, refreshStatus]) button.disabled = busy;
+  for (const button of [connect, rebind, rotate, copy, reveal, sample, refreshStatus]) button.disabled = busy;
+  sampleFormat.disabled = busy;
   languageSelect.disabled = busy || !bridge;
   get('details').hidden = paired || !setup;
   get('binding').textContent = paired ? '' : setup?.bindingCode ?? '';
@@ -300,8 +302,9 @@ sample.addEventListener('click', () => operation(async () => {
   if (!setup?.paired) return;
   sampleStatus = undefined;
   renderFeedback();
-  if (sampleAttempt?.language !== locale || sampleAttempt?.example !== sampleFormat.value) {
-    sampleAttempt = { id: randomHex(16), language: locale, example: sampleFormat.value };
+  const example = selectedSampleFormat();
+  if (sampleAttempt?.language !== locale || sampleAttempt?.example !== example) {
+    sampleAttempt = { id: randomHex(16), language: locale, example };
   }
   try {
     const response = await bridgeRequest('POST', '/sample', sampleAttempt);
@@ -334,7 +337,7 @@ reveal.addEventListener('click', () => {
   reveal.setAttribute('aria-pressed', String(visible));
 });
 copy.addEventListener('click', async () => {
-  const instructions = [t.guideProtocol, t.timing, `${t.guideFull}: ${fullGuideUrl}`].join('\n\n');
+  const instructions = [t.promptIntro, t.guideProtocol, t.timing, `${t.guideFull}: ${fullGuideUrl}`].join('\n\n');
   const details = agentPrompt(BRIDGE_ORIGIN, token.value, instructions);
   try {
     await navigator.clipboard.writeText(details);
