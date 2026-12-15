@@ -1,3 +1,4 @@
+import { sitePages } from './site.generated.js';
 import { commuteSample, displaySample } from '../shared/sample.js';
 
 const HOUR = 3_600_000;
@@ -425,6 +426,9 @@ export default {
         case 'POST /v1/notifications':
           return json(await notifications(request, env.DB, now));
         default:
+          if (request.method === 'GET' && Object.hasOwn(sitePages, path)) {
+            return new Response(sitePages[path], { headers: { 'content-type': 'text/html; charset=utf-8' } });
+          }
           return json({ error: 'not_found' }, 404, headers);
       }
     } catch (error) {
