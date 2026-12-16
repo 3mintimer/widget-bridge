@@ -3,6 +3,7 @@ import { locales } from '../plugin/i18n.js';
 import { guidePath, siteOrigin } from '../shared/site.js';
 
 const sourceUrl = 'https://github.com/3mintimer/widget-bridge';
+const pluginUrl = 'https://evenhub.evenrealities.com/landing?package_id=com.threemintimer.widgetbridge';
 const publishPath = '/v1/publish';
 
 function escapeHtml(value) {
@@ -95,6 +96,8 @@ ${languageLinks()}
 <dd><code>${siteOrigin}</code></dd>
 <dt>Publish endpoint</dt>
 <dd><code>POST ${publishPath}</code></dd>
+<dt>Plugin</dt>
+<dd><a href="${pluginUrl}">Get Widget Bridge on Even Hub</a></dd>
 </dl>`),
 };
 

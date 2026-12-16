@@ -6,7 +6,7 @@
 
 ## 利用者の導入
 
-1. Even Hub から Widget Bridge を入れます。Even Realities App 2.5.0 以降でグラスを接続し、プラグインのグラス通知を許可します。
+1. [Even Hub](https://evenhub.evenrealities.com/landing?package_id=com.threemintimer.widgetbridge) から Widget Bridge を入れます。Even Realities App 2.5.0 以降でグラスを接続し、プラグインのグラス通知を許可します。
 2. 設定画面で **紐付けを開始** を押します。アプリがバインディングコードを保存します。設定を閉じ、再度開くと、紐付け完了後はサンプルとエージェント接続の設定が表示されます。まだ紐付け待ちなら、グラス接続と通知許可を確認して **紐付けを確認** を押します。
 3. **書き込み情報をコピー** を押し、エージェントに渡します。Dashboard で表示したい場合は Widget Bridge を追加します。グラス通知は Dashboard への追加なしで使えます。
 
